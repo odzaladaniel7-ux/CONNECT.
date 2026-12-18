@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONNECT</title>
+<style>
+:root{--bg:#0b0b12;--surface:#14141f;--surface2:#1c1c2a;--surface3:#252538;--primary:#9565ff;--primary2:#7543e8;--text:#f4f2fa;--muted:#a09caf;--border:#2c2b3c;--accent:#c5b0ff;--success:#54d6a0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.app{max-width:680px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:82px;box-shadow:0 0 50px #0008}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:rgba(15,14,24,.96);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+.logo{
+display:flex;
+align-items:center;
+gap:9px;
+font-size:25px;
+font-weight:900;
+letter-spacing:2px;
+background:linear-gradient(180deg,#ffffff 0%,#bfc3ce 45%,#858b9a 100%);
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo-mark{
+width:35px;
+height:35px;
+display:flex;
+align-items:center;
+justify-content:center;
+border-radius:11px;
+background:linear-gradient(135deg,#b99aff,#7543e8);
+color:white;
+font-size:25px;
+font-weight:900;
+box-shadow:0 4px 15px #9565ff55;
+}
+
+.logo span{color:#b99aff}
+.header-actions{display:flex;gap:12px}
+.header-actions button{width:42px;height:42px;border-radius:14px;background:var(--surface2);color:var(--text);font-size:21px}
+.tabs{display:flex;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:76px;z-index:4}
+.tabs button{flex:1;padding:16px 2px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.5px;border-bottom:3px solid transparent}
+.tabs button.active{color:var(--accent);border-color:var(--primary)}
+.page{display:none;padding:17px 15px}.page.active{display:block}
+.search{width:100%;padding:15px 18px;border:1px solid var(--border);border-radius:15px;background:var(--surface);color:var(--text);outline:none;margin-bottom:20px}
+.search:focus,input:focus,textarea:focus,select:focus{border-color:var(--primary);box-shadow:0 0 0 3px #9565ff20}
+.section-title{font-size:17px;font-weight:800;margin:18px 3px 12px}
+.item{display:flex;align-items:center;gap:13px;padding:13px 9px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:13px}
+.item:hover{background:var(--surface)}
+.avatar{width:50px;height:50px;min-width:50px;border-radius:17px;background:linear-gradient(135deg,#9565ff,#5432aa);color:white;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.item-info{flex:1;min-width:0}.item-name{font-weight:750;margin-bottom:6px}
+.item-sub{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small-time{font-size:11px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;height:78px;background:#11111b;border-top:1px solid var(--border);display:flex;z-index:6;padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{flex:1;background:transparent;color:var(--muted);font-size:11px;font-weight:650;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.bottom button span{font-size:22px}.bottom button.active{color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+input,textarea,select{width:100%;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);outline:none}
+textarea{resize:vertical;min-height:80px}
+.primary{background:linear-gradient(135deg,var(--primary),var(--primary2));color:white;border-radius:11px;padding:12px 17px;font-weight:750;box-shadow:0 5px 16px #7543e830}
+.secondary{background:var(--surface3);color:var(--accent);border:1px solid var(--border);border-radius:10px;padding:10px 13px}
+.danger{background:#51232e;color:#ffb5c0;border-radius:10px;padding:10px 13px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.hidden{display:none!important}
+.profile-banner{background:linear-gradient(135deg,#35205e,#171426);border:1px solid #6846a3;border-radius:19px;padding:20px;margin-bottom:17px}
+.profile-banner h2{margin:0 0 8px}.profile-banner p{color:#c6badb;font-size:13px}
+#conversation{display:none;position:fixed;inset:0;max-width:680px;margin:auto;background:var(--bg);z-index:10;flex-direction:column}
+.chat-header{height:72px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 13px}
+.chat-header button{background:var(--surface2);color:var(--text);width:39px;height:39px;border-radius:12px;font-size:22px}
+.chat-person{flex:1;min-width:0}.chat-person strong{display:block}.chat-person small{color:var(--muted)}
+.chat-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:11px;background:radial-gradient(circle at 20% 20%,#9565ff0b,transparent 35%),var(--bg)}
+.bubble{max-width:82%;padding:12px 14px;border-radius:15px 15px 15px 4px;background:var(--surface2);border:1px solid var(--border);align-self:flex-start;overflow-wrap:anywhere}
+.bubble.me{align-self:flex-end;background:#352456;border-color:#6945a5;border-radius:15px 15px 4px 15px}
+.bubble small{display:block;text-align:right;color:#b9aecb;font-size:10px;margin-top:7px}
+.composer{background:var(--surface);border-top:1px solid var(--border);padding:10px;display:flex;gap:8px;align-items:center}
+.composer input{border-radius:25px;flex:1;min-width:0}
+.composer button{width:43px;height:43px;border-radius:14px;background:var(--primary2);color:white;font-size:19px}
+.chat-tools{padding:7px 10px;background:var(--surface)}
+.chat-tools button{font-size:11px}
+.story-ring{border:2px solid var(--primary);padding:3px;border-radius:50%}
+.status-card{display:flex;gap:13px;align-items:center;padding:13px 5px;border-bottom:1px solid var(--border)}
+.status-content{flex:1}.status-content small{display:block;color:var(--muted);margin-top:5px}
+.menu{position:fixed;right:max(calc((100vw - 680px)/2 + 12px),12px);top:66px;background:var(--surface2);border:1px solid var(--border);box-shadow:0 12px 35px #0008;border-radius:15px;z-index:20;width:220px;padding:8px}
+.menu button{display:block;width:100%;text-align:left;background:transparent;padding:13px;border-radius:9px;color:var(--text)}
+.menu button:hover{background:var(--surface3)}
+.modal{position:fixed;inset:0;background:#000b;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-box{background:var(--surface);border:1px solid var(--border);border-radius:19px;padding:21px;width:100%;max-width:420px;max-height:85vh;overflow:auto}
+.modal-box h3{margin-top:0}.modal-box input,.modal-box textarea,.modal-box select{margin:7px 0}
+.field-label{display:block;font-size:12px;color:var(--muted);margin-top:12px}
+.empty{text-align:center;color:var(--muted);padding:38px 15px;line-height:1.7}
+.call-card{display:flex;align-items:center;gap:13px;padding:14px 5px;border-bottom:1px solid var(--border)}
+.call-card .item-info{flex:1}.call-card button{border-radius:13px;width:43px;height:43px;background:#30234a;color:var(--accent);font-size:20px}
+.photo-preview{display:flex;justify-content:center;margin:15px}
+.photo-preview .avatar{width:90px;height:90px;min-width:90px;border-radius:25px;font-size:32px}
+.blocked-notice{background:#51232e;color:#ffb5c0;padding:12px;text-align:center;font-size:13px;border-bottom:1px solid #713443}
+.report-note{font-size:12px;color:var(--muted);line-height:1.5}
+.muted-status{opacity:.65;font-size:11px;color:#ffcf8b}
+.friend-badge{display:inline-block;background:#30234a;color:#d8c9ff;border-radius:20px;padding:4px 8px;font-size:10px;margin-top:5px}
+.profile-card{text-align:center;background:linear-gradient(145deg,#211936,#14141f);border:1px solid #49366d;border-radius:20px;padding:22px;margin-bottom:16px}
+.profile-card .avatar{width:105px;height:105px;min-width:105px;border-radius:32px;font-size:38px;margin:0 auto 14px}
+.profile-card h2{margin:8px 0}.profile-username{color:var(--accent);font-weight:700}.profile-id{font-size:11px;color:var(--muted);margin-top:9px}
+.profile-description{color:#c6badb;font-size:13px;line-height:1.6;white-space:pre-wrap}
+.friend-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px 63px}
+.my-status-card{display:flex;align-items:center;gap:14px;padding:16px;background:linear-gradient(135deg,#211936,#151321);border:1px solid #49366d;border-radius:18px;margin-bottom:22px}
+.my-status-avatar{width:62px;height:62px;min-width:62px;border-radius:50%;padding:3px;border:2px solid #7652c4;position:relative}
+.my-status-avatar .avatar{width:100%;height:100%;min-width:0;border-radius:50%;font-size:22px}
+.status-add{position:absolute;right:-4px;bottom:-3px;width:25px;height:25px;border-radius:50%;background:var(--primary);border:2px solid var(--surface);color:white;font-size:19px;display:flex;align-items:center;justify-content:center}
+.my-status-info{flex:1;min-width:0}.my-status-info strong{display:block;font-size:15px}
+.my-status-info small{display:block;color:var(--muted);margin-top:5px;font-size:12px}
+.status-section-title{font-size:14px;font-weight:800;margin:22px 4px 9px;color:var(--accent)}
+.status-row{display:flex;align-items:center;gap:13px;padding:12px 8px;border-bottom:1px solid var(--border);cursor:pointer;border-radius:13px}
+.status-row:hover{background:var(--surface)}
+.status-ring{width:56px;height:56px;min-width:56px;border-radius:50%;padding:3px;border:2px solid var(--primary)}
+.status-ring.seen{border-color:#575465}
+.status-ring .avatar{width:100%;height:100%;min-width:0;border-radius:50%;font-size:19px}
+.status-row-info{flex:1;min-width:0}.status-row-info strong{font-size:14px}
+.status-row-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.status-row-preview{font-size:12px;color:#c0b9ce;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-viewer{position:fixed;inset:0;background:#08070d;z-index:50;display:none;align-items:center;justify-content:center}
+.status-viewer-inner{width:100%;height:100%;max-width:680px;position:relative;display:flex;flex-direction:column;background:radial-gradient(circle at 50% 45%,#32234e,#100e18 75%)}
+.status-progress-track{height:3px;background:#ffffff35;margin:12px 12px 8px;border-radius:5px;overflow:hidden}
+.status-progress-fill{height:100%;width:100%;background:white;transform-origin:left;animation:statusProgress 8s linear forwards}
+@keyframes statusProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.status-viewer-header{display:flex;align-items:center;gap:10px;padding:8px 15px}
+.status-viewer-header .avatar{width:40px;height:40px;min-width:40px;border-radius:50%;font-size:16px}
+.status-viewer-author{flex:1}.status-viewer-author strong{display:block;font-size:14px}
+.status-viewer-author small{display:block;color:#b8b0c7;font-size:11px;margin-top:4px}
+.status-close{width:38px;height:38px;border-radius:50%;background:#ffffff18;color:white;font-size:24px}
+.status-viewer-content{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;overflow:auto}
+.status-viewer-content img,.status-viewer-content video{max-width:100%;max-height:65%;object-fit:contain;border-radius:12px}
+.status-viewer-text{font-size:27px;font-weight:750;line-height:1.5;text-align:center;white-space:pre-wrap;overflow-wrap:anywhere}
+.status-viewer-audio{width:100%;max-width:420px;background:#211936;border:1px solid #60458e;padding:18px;border-radius:17px;text-align:center}
+.status-viewer-audio .music-icon{font-size:38px;margin-bottom:9px}
+.status-viewer-audio strong{display:block;margin-bottom:12px;overflow-wrap:anywhere}
+.status-viewer-audio audio{width:100%;max-width:100%}
+.status-viewer-footer{padding:14px 18px;text-align:center;color:#d4cce1;font-size:12px}
+.status-viewer-footer button{background:#ffffff18;color:white;padding:10px 15px;border-radius:10px}
+.status-create-preview{width:100%;max-height:180px;object-fit:contain;border-radius:12px;margin-top:10px;background:#09080e}
+.status-hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:8px}
+.demo-status-button{width:100%;margin:4px 0 12px;padding:13px;border:1px solid #60458e;border-radius:12px;background:#211936;color:var(--accent);font-weight:750}
+.music-panel{background:linear-gradient(145deg,#211936,#14141f);border:1px solid #49366d;border-radius:18px;padding:16px;margin:18px 0}
+.music-heading{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.music-heading-icon{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#9565ff,#5432aa);display:flex;align-items:center;justify-content:center;font-size:24px}
+.music-heading h3{margin:0 0 4px;font-size:16px}
+.music-heading p{margin:0;color:var(--muted);font-size:11px}
+.music-search{margin:13px 0}
+.music-track{display:flex;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--border)}
+.music-cover{width:48px;height:48px;min-width:48px;border-radius:14px;background:linear-gradient(135deg,#51348a,#211936);display:flex;align-items:center;justify-content:center;font-size:22px}
+.music-track-info{flex:1;min-width:0}
+.music-track-info strong{display:block;font-size:14px}
+.music-track-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.music-track-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.music-track-actions button{font-size:11px;padding:9px 10px}
+.music-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+.music-playing{color:var(--success)!important}
+@media(max-width:420px){.music-track{align-items:flex-start;flex-wrap:wrap}.music-track-actions{width:100%;padding-left:60px}.music-track-actions button{flex:1}}
+@media(min-width:600px){#conversation{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+.groups-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#30204e,#171421 72%);border:1px solid #594080;border-radius:22px;padding:22px;margin-bottom:20px}
+.groups-hero:after{content:"♧";position:absolute;right:17px;top:4px;font-size:100px;color:#ffffff0b;pointer-events:none}
+.groups-hero-top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
+.groups-hero-icon{width:53px;height:53px;min-width:53px;border-radius:17px;background:linear-gradient(135deg,#9565ff,#5432aa);display:flex;align-items:center;justify-content:center;font-size:27px}
+.groups-hero h2{margin:0 0 6px;font-size:21px}
+.groups-hero p{margin:0;color:#c6badb;font-size:12px;line-height:1.5;max-width:340px}
+.groups-create-button{position:relative;z-index:1;margin-top:19px;width:100%;padding:14px;border-radius:13px;background:linear-gradient(135deg,var(--primary),var(--primary2));color:white;font-weight:800;box-shadow:0 7px 20px #7543e840}
+.groups-toolbar{margin:17px 0}.groups-toolbar .search{margin:0}
+.groups-heading{display:flex;align-items:center;justify-content:space-between;margin:22px 3px 12px}
+.groups-heading strong{font-size:17px}
+.groups-count{font-size:11px;color:var(--accent);background:#30234a;border:1px solid #49366d;padding:6px 10px;border-radius:20px}
+.group-row{display:flex;align-items:center;gap:12px;padding:13px 9px;border-bottom:1px solid var(--border);border-radius:14px;cursor:pointer;transition:background .2s}
+.group-row:hover{background:var(--surface)}
+.group-row-avatar{width:54px;height:54px;min-width:54px;border-radius:18px;background:linear-gradient(135deg,#9565ff,#5432aa);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:23px;font-weight:800;color:white}
+.group-row-avatar img{width:100%;height:100%;object-fit:cover}
+.group-row-main{flex:1;min-width:0}
+.group-row-title{font-size:14px;font-weight:800;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group-row-preview{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.group-row-meta{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:10px;color:#aaa3b8}
+.group-row-time{font-size:10px;color:var(--muted);white-space:nowrap;align-self:flex-start;padding-top:4px}
+.group-options-button{width:34px;height:38px;min-width:34px;border-radius:10px;background:transparent;color:var(--muted);font-size:21px}
+.group-options-button:hover{background:var(--surface3);color:var(--text)}
+.group-photo-preview{width:88px;height:88px;border-radius:23px;margin:12px auto;background:linear-gradient(135deg,#9565ff,#5432aa);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:35px;color:white}
+.group-photo-preview img{width:100%;height:100%;object-fit:cover}
+.group-empty{background:var(--surface);border:1px dashed #49405e;border-radius:17px;padding:30px 15px;text-align:center;color:var(--muted);line-height:1.7}
+.group-empty-icon{font-size:35px;color:var(--accent);margin-bottom:8px}
+
+/* CONNECT AI */
+.ai-entry{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:16px;margin:0 0 19px;border-radius:19px;border:1px solid #6545a1;background:linear-gradient(115deg,#30204e,#191426 75%);color:var(--text);box-shadow:0 8px 25px #0004}
+.ai-entry-icon{width:52px;height:52px;min-width:52px;border-radius:17px;background:linear-gradient(135deg,#b18aff,#7543e8);display:flex;align-items:center;justify-content:center;font-size:25px;font-weight:900}
+.ai-entry-text{flex:1;min-width:0}
+.ai-entry-text strong{display:block;font-size:15px;margin-bottom:5px}
+.ai-entry-text small{display:block;color:#c6badb;font-size:11px;line-height:1.4}
+.ai-entry-arrow{font-size:25px;color:var(--accent)}
+#aiConversation{display:none;position:fixed;inset:0;max-width:680px;margin:auto;background:var(--bg);z-index:15;flex-direction:column}
+.ai-header{height:72px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;padding:0 13px}
+.ai-header button{background:var(--surface2);color:var(--text);width:39px;height:39px;border-radius:12px;font-size:21px}
+.ai-brand-icon{width:42px;height:42px;min-width:42px;border-radius:14px;background:linear-gradient(135deg,#b18aff,#7543e8);display:flex;align-items:center;justify-content:center;font-size:21px}
+.ai-header-info{flex:1;min-width:0}
+.ai-header-info strong{display:block;font-size:15px}
+.ai-header-info small{display:block;color:var(--success);font-size:11px;margin-top:4px}
+.ai-messages{flex:1;overflow:auto;padding:17px;display:flex;flex-direction:column;gap:13px;background:radial-gradient(circle at 20% 20%,#9565ff10,transparent 40%),var(--bg)}
+.ai-message{max-width:88%;padding:13px 15px;border:1px solid var(--border);border-radius:16px 16px 16px 5px;background:var(--surface2);align-self:flex-start;line-height:1.55;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.ai-message.user{align-self:flex-end;background:#352456;border-color:#6945a5;border-radius:16px 16px 5px 16px}
+.ai-message small{display:block;color:#b9aecb;font-size:10px;text-align:right;margin-top:7px}
+.ai-suggestions{display:flex;gap:8px;flex-wrap:wrap;padding:10px 13px;background:var(--surface)}
+.ai-suggestions button{background:#30234a;color:var(--accent);border:1px solid #49366d;border-radius:20px;padding:9px 12px;font-size:11px}
+.ai-newchat{font-size:11px!important;width:auto!important;padding:0 12px!important}
+.ai-disclaimer{padding:7px 12px;background:var(--surface);color:var(--muted);font-size:10px;text-align:center}
+@media(min-width:600px){#aiConversation{border-left:1px solid var(--border);border-right:1px solid var(--border)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div class="logo">
+<div class="logo-mark">C</div>
+CONNECT<span>.</span>
+</div>
+<div class="header-actions">
+<button onclick="focusSearch()" title="Rechercher">⌕</button>
+<button onclick="toggleMenu()" title="Menu">⋮</button>
+</div>
+</header>
+<nav class="tabs">
+<button class="active" onclick="showPage('discussions')">DISCUSSIONS</button>
+<button onclick="showPage('statuts')">STATUTS</button>
+<button onclick="showPage('groupes')">GROUPES</button>
+<button onclick="showPage('appels')">APPELS</button>
+</nav>
+<main>
+<section id="discussions" class="page active">
+<div class="profile-banner"><h2>Bienvenue sur CONNECT.</h2><p>Discute, partage et reste connecté à ta communauté.</p></div>
+
+<button class="ai-entry" onclick="openAI()">
+<div class="ai-entry-icon">✦</div>
+<div class="ai-entry-text"><strong>CONNECT AI</strong><small>Ton assistant intelligent · Pose une question ou découvre CONNECT.</small></div>
+<div class="ai-entry-arrow">›</div>
+</button>
+
+<input id="searchInput" class="search" placeholder="⌕ Rechercher un nom ou un numéro..." oninput="renderContacts()">
+<div class="section-title">Tes discussions</div><div id="contactList"></div>
+</section>
+<section id="statuts" class="page">
+<div class="profile-banner"><h2>Les actualités</h2><p>Partage tes moments et découvre les nouvelles de ta communauté.</p></div>
+<div class="my-status-card">
+<div class="my-status-avatar" onclick="openMyStatus()"><div id="myStatusAvatar"></div><div class="status-add">＋</div></div>
+<div class="my-status-info" onclick="openMyStatus()"><strong>Mon statut</strong><small id="myStatusDescription">Partage une photo, une vidéo, une musique ou un message.</small></div>
+<button class="secondary" onclick="openStatusComposer()">＋</button>
+</div>
+<div class="music-panel">
+<div class="music-heading"><div class="music-heading-icon">♫</div><div><h3>Musiques populaires</h3><p>Découvre des sons et ajoute-les à ton statut.</p></div></div>
+<input id="musicSearch" class="music-search" placeholder="⌕ Rechercher une musique..." oninput="renderMusicCatalog()">
+<div id="musicCatalog"></div>
+<div class="music-note">Les morceaux proposés ici sont des créations sonores originales de démonstration. Tu peux les écouter et les ajouter à ton statut CONNECT.</div>
+</div>
+<button class="demo-status-button" onclick="openDemoContactStatusComposer()">＋ Créer un statut de démonstration pour un contact</button>
+<div class="status-hint">Cette fonction sert à tester l'affichage des statuts dans ton prototype CONNECT. Elle ne publie rien chez de vrais contacts.</div>
+<div class="status-section-title">Statuts récents</div><div id="recentStatusList"></div>
+<div class="status-section-title" id="seenTitle">Déjà vus</div><div id="seenStatusList"></div>
+</section>
+<section id="groupes" class="page">
+<div class="groups-hero">
+<div class="groups-hero-top"><div class="groups-hero-icon">♧</div><div><h2>Communautés</h2><p>Crée des groupes, rassemble tes amis et échange autour de tes passions.</p></div></div>
+<button class="groups-create-button" onclick="openCreateGroup()">＋ Créer un nouveau groupe</button>
+</div>
+<div class="groups-toolbar"><input id="groupSearch" class="search" placeholder="⌕ Rechercher un groupe..." oninput="renderGroups()"></div>
+<div class="groups-heading"><strong>Mes groupes</strong><span class="groups-count" id="groupsCount">0 groupe</span></div>
+<div id="groupList"></div>
+</section>
+<section id="appels" class="page">
+<div class="profile-banner"><h2>Appels</h2><p>Retrouve ici ton historique d'appels de démonstration.</p></div>
+<div class="panel"><strong>Nouvel appel</strong><p class="item-sub">L'interface simule un appel audio, sans établir de véritable communication.</p><button class="primary" onclick="startDemoCall()">＋ Simuler un appel</button></div>
+<div class="section-title">Historique</div><div id="callList"></div>
+</section>
+<section id="extraPage" class="page"><div id="extraContent"></div></section>
+</main>
+<div class="bottom">
+<button class="active" onclick="showPage('discussions')"><span>▤</span>Discussions</button>
+<button onclick="showPage('statuts')"><span>◉</span>Statuts</button>
+<button onclick="showPage('groupes')"><span>♧</span>Groupes</button>
+<button onclick="showPage('appels')"><span>⌕</span>Appels</button>
+</div>
+</div>
+
+<div id="menu" class="menu hidden">
+<button onclick="addContact()">＋ Ajouter un contact</button>
+<button onclick="findFriends()">⌕ Chercher des amis</button>
+<button onclick="openFriendRequests()">♧ Demandes d'amis</button>
+<button onclick="openMyFriends()">♡ Mes amis</button>
+<button onclick="openExtra('profile')">◉ Mon profil</button>
+<button onclick="openExtra('posts')">▤ Publications</button>
+<button onclick="openExtra('settings')">⚙ Paramètres</button>
+<button onclick="openExtra('privacy')">♢ Confidentialité</button>
+<button onclick="openExtra('about')">ⓘ À propos de CONNECT</button>
+</div>
+
+<div id="conversation">
+<div class="chat-header">
+<button onclick="closeConversation()">‹</button><div class="avatar" id="chatAvatar">C</div>
+<div class="chat-person"><strong id="chatTitle">Contact</strong><small id="chatPresence">Conversation</small></div>
+<button onclick="chatOptions()">⋮</button>
+</div>
+<div id="blockedNotice" class="blocked-notice hidden">Ce contact est bloqué. La conversation est désactivée.</div>
+<div id="chatMessages" class="chat-messages"></div>
+<div class="chat-tools"><button class="secondary" onclick="simulateReply()">Simuler une réponse</button><button class="secondary" onclick="simulateRead()">Simuler lecture</button></div>
+<div class="composer">
+<label style="font-size:22px;cursor:pointer" title="Joindre un fichier">＋<input id="attachment" type="file" accept="image/*,video/*" hidden onchange="sendAttachment()"></label>
+<input id="messageInput" placeholder="Écrire un message..." onkeydown="if(event.key==='Enter')sendMessage()">
+<button id="micButton" onclick="startRecording()" title="Enregistrer un audio">🎙</button><button onclick="sendMessage()" title="Envoyer">➤</button>
+</div>
+<div id="recordingBar" class="chat-tools hidden">Enregistrement en cours... <button class="danger" onclick="stopRecording()">■ Arrêter</button></div>
+</div>
+
+<!-- FENÊTRE CONNECT AI -->
+<div id="aiConversation">
+<div class="ai-header">
+<button onclick="closeAI()">‹</button>
+<div class="ai-brand-icon">✦</div>
+<div class="ai-header-info"><strong>CONNECT AI</strong><small>Assistant de démonstration</small></div>
+<button class="ai-newchat" onclick="newAIChat()">＋ Nouveau</button>
+</div>
+<div id="aiMessages" class="ai-messages"></div>
+<div class="ai-suggestions">
+<button onclick="askAISuggestion('Que peux-tu faire ?')">Que peux-tu faire ?</button>
+<button onclick="askAISuggestion('Comment créer un groupe ?')">Créer un groupe</button>
+<button onclick="askAISuggestion('Comment protéger mon compte ?')">Confidentialité</button>
+</div>
+<div class="ai-disclaimer">Version de démonstration : les réponses ne proviennent pas encore d'une véritable IA.</div>
+<div class="composer">
+<input id="aiInput" placeholder="Pose ta question..." onkeydown="if(event.key==='Enter')sendAIMessage()">
+<button onclick="sendAIMessage()" title="Envoyer">➤</button>
+</div>
+</div>
+
+<div id="modal" class="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box" id="modalContent"></div></div>
+<div id="statusViewer" class="status-viewer">
+<div class="status-viewer-inner">
+<div class="status-progress-track"><div class="status-progress-fill" id="statusProgressFill"></div></div>
+<div class="status-viewer-header"><div id="viewerAvatar"></div><div class="status-viewer-author"><strong id="viewerName">Membre</strong><small id="viewerTime">À l'instant</small></div><button class="status-close" onclick="closeStatusViewer()">×</button></div>
+<div class="status-viewer-content" id="viewerContent"></div><div class="status-viewer-footer" id="viewerFooter"></div>
+</div>
+</div>
+
+<script>
+let contacts=[],groups=[],statuses=[],calls=[],posts=[],reports=[];
+
+/* ENREGISTREMENT VOCAL DES STATUTS */
+let statusRecorder=null;
+let statusRecordingStream=null;
+let statusRecordingChunks=[];
+let statusRecordedAudioData="";
+let statusRecordedAudioName="";
+let statusRecordingTimer=null;
+let statusRecordingSeconds=0;
+let statusRecordingPreviewUrl="";
+let activeChat=null,mediaRecorder=null,audioChunks=[],editingPhoto="";
+let friendRequests=[],editingProfilePhoto="",activeStatusId=null,statusViewerTimer=null,statusPreviewUrl="";
+let demoStatusPreviewUrl="",statusAudioPreviewUrl="",demoStatusAudioPreviewUrl="";
+let activeMusicUrl=null,editingGroupPhoto="";
+let aiMessages=[];
+
+const musicTracks=[
+{id:"afro",name:"Afro Pop",description:"Une ambiance afro rythmée",style:"Afro"},
+{id:"soft",name:"Ambiance douce",description:"Un son calme et mélodieux",style:"Chill"},
+{id:"urban",name:"Rythme urbain",description:"Un rythme moderne et dynamique",style:"Urban"}
+];
+
+function makeConnectId(){return "CNT-"+Math.random().toString(36).slice(2,8).toUpperCase()}
+let profile={name:"Mon profil",username:"membreconnect",connectId:makeConnectId(),description:"",photo:""};
+const directoryUsers=[
+{id:101,name:"Junior K.",username:"junior_k",connectId:"CNT-101001",description:"Bienvenue sur mon profil CONNECT.",photo:"",sent:false,accepted:false},
+{id:102,name:"Patrick M.",username:"patrick_m",connectId:"CNT-101002",description:"Passionné de musique et de sport.",photo:"",sent:false,accepted:false},
+{id:103,name:"Amina C.",username:"amina_c",connectId:"CNT-101003",description:"J'aime partager et découvrir.",photo:"",sent:false,accepted:false},
+{id:104,name:"David O.",username:"david_o",connectId:"CNT-101004",description:"Membre de la communauté CONNECT.",photo:"",sent:false,accepted:false}
+];
+
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initials(name){return(name||"?").trim().charAt(0).toUpperCase()}
+function avatarHTML(name,photo=""){return photo?`<div class="avatar"><img src="${photo}" alt="Photo"></div>`:`<div class="avatar">${escapeHTML(initials(name))}</div>`}
+function normalizePhone(value){
+let digits=String(value||"").replace(/\D/g,"");
+if(String(value).trim().startsWith("00"))digits=digits.replace(/^00/,"");
+if(!String(value).trim().startsWith("+")&&!String(value).trim().startsWith("00"))digits="242"+digits;
+return "+"+digits;
+}
+function showPage(id){
+closeStatusViewer();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('.tabs button,.bottom button').forEach(b=>b.classList.remove('active'));
+const i={discussions:0,statuts:1,groupes:2,appels:3}[id];
+if(i!==undefined){document.querySelectorAll('.tabs button')[i].classList.add('active');document.querySelectorAll('.bottom button')[i].classList.add('active')}
+document.getElementById('menu').classList.add('hidden');renderAll();
+}
+function toggleMenu(){document.getElementById('menu').classList.toggle('hidden')}
+function focusSearch(){showPage('discussions');document.getElementById('searchInput').focus()}
+
+/* CONTACTS */
+function addContact(){
+document.getElementById('menu').classList.add('hidden');
+openModal(`<h3>Ajouter un contact</h3><label class="field-label">Nom du contact</label><input id="newContactName" placeholder="Exemple : Patrick"><label class="field-label">Numéro de téléphone</label><input id="newContactPhone" type="tel" value="+242 " placeholder="+242 06 000 00 00"><p class="item-sub">Pour le Congo, utilise l'indicatif +242.</p><div class="actions"><button class="primary" onclick="saveContact()">Ajouter le contact</button><button class="secondary" onclick="closeModal()">Annuler</button></div>`);
+}
+function saveContact(){
+const name=document.getElementById('newContactName').value.trim(),raw=document.getElementById('newContactPhone').value.trim();
+if(!name){alert("Entre le nom du contact.");return}if(!raw){alert("Entre le numéro de téléphone.");return}
+const phone=normalizePhone(raw),count=phone.replace(/\D/g,"").length;
+if(count<8||count>15){alert("Le numéro semble incorrect.");return}
+if(contacts.some(c=>c.phone===phone)){alert("Ce numéro existe déjà.");return}
+contacts.push({id:Date.now(),name,phone,photo:"",messages:[],online:false,blocked:false,hideStatus:false});
+closeModal();renderContacts();renderStatuses();alert("Contact ajouté avec succès !");
+}
+function renderContacts(){
+const q=(document.getElementById('searchInput')?.value||"").toLowerCase().trim(),box=document.getElementById('contactList');
+const filtered=contacts.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||"").toLowerCase().includes(q));
+box.innerHTML=filtered.length?filtered.map(c=>{
+const last=c.messages[c.messages.length-1];
+return `<div class="item" onclick="openChat('contact',${c.id})">${avatarHTML(c.name,c.photo)}<div class="item-info"><div class="item-name">${escapeHTML(c.name)} ${c.blocked?'<span style="color:#ff9daa;font-size:11px">• Bloqué</span>':''} ${c.hideStatus?'<span class="muted-status">• Statuts masqués</span>':''}</div><div class="item-sub">${escapeHTML(c.phone||"Numéro non renseigné")}</div><div class="item-sub">${c.blocked?"Contact bloqué":last?escapeHTML(last.text||"Pièce jointe"):"Démarrer une conversation"}</div></div><div class="small-time">${c.online&&!c.blocked?"En ligne":""}</div></div>`;
+}).join(""):`<div class="empty">${contacts.length?"Aucun résultat trouvé.":"Aucun contact pour le moment."}<br>Ouvre le menu ⋮ pour ajouter un contact.</div>`;
+}/* CONNECT AI : ASSISTANT DE DEMONSTRATION */
+function openAI(){
+document.getElementById("menu").classList.add("hidden");
+document.getElementById("aiConversation").style.display="flex";
+if(!aiMessages.length){
+addAIMessage("assistant","Bonjour ! Je suis CONNECT AI. ✦\n\nJe peux te présenter les fonctionnalités de CONNECT et répondre à quelques questions simples. Que souhaites-tu découvrir ?");
+}
+renderAIMessages();
+setTimeout(()=>document.getElementById("aiInput").focus(),100);
+}
+function closeAI(){
+document.getElementById("aiConversation").style.display="none";
+}
+function addAIMessage(role,text){
+aiMessages.push({role,text,time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+}
+function renderAIMessages(){
+const box=document.getElementById("aiMessages");
+box.innerHTML=aiMessages.map(m=>`<div class="ai-message ${m.role==="user"?"user":""}">${escapeHTML(m.text)}<small>${m.time}</small></div>`).join("");
+box.scrollTop=box.scrollHeight;
+}
+function newAIChat(){
+aiMessages=[];
+addAIMessage("assistant","Nouvelle conversation ! ✦\n\nJe suis prêt à t'aider à découvrir CONNECT. Pose-moi une question.");
+renderAIMessages();
+document.getElementById("aiInput").value="";
+}
+function askAISuggestion(text){
+document.getElementById("aiInput").value=text;
+sendAIMessage();
+}
+function getAIReply(question){
+const q=question.toLowerCase();
+if(q.includes("bonjour")||q.includes("salut")||q.includes("hello"))return "Bonjour ! Bienvenue dans CONNECT. ✦ Comment puis-je t'aider à découvrir l'application ?";
+if(q.includes("qui es-tu")||q.includes("qui est tu")||q.includes("ton nom"))return "Je suis CONNECT AI, l'assistant intégré à l'interface CONNECT. Dans cette version, mes réponses sont préparées à l'avance : je ne suis pas encore relié à un véritable modèle d'intelligence artificielle.";
+if(q.includes("peux-tu faire")||q.includes("que peux-tu")||q.includes("fonction"))return "Je peux t'expliquer les fonctions du prototype :\n\n• Discussions : échanger avec les contacts de démonstration.\n• Statuts : publier du texte, des photos, des vidéos et des audios.\n• Groupes : créer et gérer des communautés.\n• Appels : tester l'interface d'appel simulé.\n• Profil : modifier ton nom, ton pseudo et ta photo.";
+if(q.includes("groupe"))return "Pour créer un groupe :\n\n1. Ouvre l'onglet GROUPES.\n2. Appuie sur « Créer un nouveau groupe ».\n3. Ajoute un nom et, si tu veux, une description et une photo.\n4. Appuie sur « Créer le groupe ».\n\nLe groupe est enregistré localement dans cette démonstration.";
+if(q.includes("statut"))return "Pour publier un statut, ouvre l'onglet STATUTS, puis appuie sur le bouton + près de « Mon statut ». Tu peux ajouter un texte, une photo, une vidéo ou un fichier audio.";
+if(q.includes("contact")||q.includes("ami"))return "Pour ajouter un contact, ouvre le menu ⋮ en haut à droite, puis choisis « Ajouter un contact ». Tu peux aussi utiliser « Chercher des amis » pour découvrir les profils fictifs de démonstration.";
+if(q.includes("profil")||q.includes("pseudo"))return "Ouvre le menu ⋮, puis « Mon profil ». Tu pourras modifier ton nom affiché, ton nom d'utilisateur, ta description et ta photo.";
+if(q.includes("bloquer")||q.includes("signaler")||q.includes("confidential"))return "La confidentialité est importante. Dans une conversation, ouvre le menu ⋮ pour trouver les options permettant de bloquer ou signaler un contact, ou de masquer ses statuts. Évite de partager ton adresse, tes mots de passe ou des informations personnelles sensibles.";
+if(q.includes("appel"))return "L'onglet APPELS permet de tester l'interface des appels. Pour le moment, les appels sont simulés : aucune communication réelle n'est établie.";
+if(q.includes("vrai")||q.includes("réel")||q.includes("internet")||q.includes("chatgpt"))return "Pour devenir une véritable IA comme ChatGPT, CONNECT AI devra être relié à un serveur sécurisé et à un service d'intelligence artificielle. Il ne faut jamais placer une clé API secrète directement dans le fichier HTML.";
+if(q.includes("merci"))return "Avec plaisir ! Tu peux me poser une autre question sur CONNECT. ✦";
+return "Merci pour ta question ! Je suis encore une version de démonstration et je ne peux pas répondre librement à tous les sujets. Pour le moment, je peux t'aider à comprendre les discussions, les statuts, les groupes, les appels, le profil et la confidentialité de CONNECT.";
+}
+function sendAIMessage(){
+const input=document.getElementById("aiInput");
+const question=input.value.trim();
+if(!question)return;
+addAIMessage("user",question);
+input.value="";
+renderAIMessages();
+setTimeout(()=>{
+addAIMessage("assistant",getAIReply(question));
+renderAIMessages();
+},350);
+}
+
+/* AMIS ET PROFILS */
+function findFriends(){
+document.getElementById('menu').classList.add('hidden');
+openModal(`<h3>⌕ Chercher des membres</h3><p class="item-sub">Recherche avec un nom, un pseudo ou un identifiant CONNECT.</p><input id="friendSearchInput" placeholder="Nom, @pseudo ou CNT-..." oninput="renderFriendResults()"><div id="friendResults" style="margin-top:15px"></div><div class="actions"><button class="secondary" onclick="closeModal()">Fermer</button></div>`);
+renderFriendResults();
+}
+function renderFriendResults(){
+const input=document.getElementById('friendSearchInput'),box=document.getElementById('friendResults');if(!input||!box)return;
+const query=input.value.toLowerCase().trim().replace(/^@/,"");
+const results=directoryUsers.filter(u=>u.name.toLowerCase().includes(query)||u.username.toLowerCase().includes(query)||u.connectId.toLowerCase().includes(query));
+box.innerHTML=results.length?results.map(user=>`<div class="item">${avatarHTML(user.name,user.photo)}<div class="item-info"><div class="item-name">${escapeHTML(user.name)}</div><div class="item-sub">@${escapeHTML(user.username)}</div><div class="item-sub">${escapeHTML(user.connectId)}</div><div class="friend-badge">Membre de démonstration</div></div><button class="secondary" onclick="viewDirectoryProfile(${user.id})">Voir</button></div>`).join(""):`<div class="empty">Aucun membre trouvé.<br>Vérifie le nom, le pseudo ou l'identifiant.</div>`;
+}
+function viewDirectoryProfile(id){
+const user=directoryUsers.find(u=>u.id===id);if(!user)return;
+openModal(`<h3>Profil du membre</h3><div class="profile-card">${avatarHTML(user.name,user.photo)}<h2>${escapeHTML(user.name)}</h2><div class="profile-username">@${escapeHTML(user.username)}</div><p class="profile-description">${escapeHTML(user.description||"Aucune description pour le moment.")}</p><div class="profile-id">Identifiant : ${escapeHTML(user.connectId)}</div><div class="friend-badge">Profil de démonstration</div></div><div class="actions"><button class="primary" onclick="sendFriendRequest(${user.id})">${user.accepted?"Déjà ami":user.sent?"Demande envoyée":"＋ Ajouter en ami"}</button><button class="secondary" onclick="findFriends()">Retour à la recherche</button><button class="secondary" onclick="closeModal()">Fermer</button></div>`);
+}
+function sendFriendRequest(id){
+const user=directoryUsers.find(u=>u.id===id);if(!user)return;
+if(user.sent){alert("Tu as déjà envoyé une demande à ce profil.");return}if(user.accepted){alert("Ce profil est déjà dans tes amis.");return}
+user.sent=true;friendRequests.push({id:user.id,name:user.name,status:"En attente"});renderFriendResults();alert("Demande envoyée ! Tu peux retrouver son état dans Demandes d'amis.");
+}
+function openFriendRequests(){
+document.getElementById('menu').classList.add('hidden');
+let html=`<h3>♧ Demandes d'amis</h3><p class="item-sub">Gère les demandes de démonstration.</p>`;
+if(!friendRequests.length)html+=`<div class="empty">Tu n'as aucune demande pour le moment.</div>`;
+else html+=friendRequests.map((r,i)=>`<div class="item">${avatarHTML(r.name)}<div class="item-info"><div class="item-name">${escapeHTML(r.name)}</div><div class="item-sub">Demande envoyée par toi</div><div class="friend-badge">${r.status}</div></div>${r.status==="En attente"?`<button class="secondary" onclick="simulateFriendAcceptance(${i})">Simuler acceptation</button>`:`<button class="primary" onclick="openFriendConversation(${r.id})">Écrire</button>`}</div>`).join("");
+html+=`<div class="actions"><button class="secondary" onclick="closeModal()">Fermer</button></div>`;openModal(html);
+}
+function simulateFriendAcceptance(index){
+const request=friendRequests[index];if(!request)return;request.status="Acceptée";
+const user=directoryUsers.find(u=>u.id===request.id);if(user)user.accepted=true;
+if(user&&!contacts.some(c=>c.friendId===user.id))contacts.push({id:Date.now(),friendId:user.id,name:user.name,phone:"Profil CONNECT",photo:user.photo||"",messages:[],online:false,blocked:false,hideStatus:false});
+openFriendRequests();alert("Demande acceptée dans cette démonstration. Tu peux maintenant écrire à ce profil.");
+}
+function openMyFriends(){
+document.getElementById('menu').classList.add('hidden');const friends=directoryUsers.filter(user=>user.accepted);
+let html=`<h3>♡ Mes amis</h3><p class="item-sub">Retrouve ici les membres qui ont accepté tes demandes.</p>`;
+if(!friends.length)html+=`<div class="empty">Tu n'as pas encore d'amis.<br>Cherche des membres et envoie-leur une demande.</div>`;
+else html+=friends.map(user=>`<div class="item">${avatarHTML(user.name,user.photo)}<div class="item-info"><div class="item-name">${escapeHTML(user.name)}</div><div class="item-sub">@${escapeHTML(user.username)}</div><div class="item-sub">${escapeHTML(user.connectId)}</div><div class="friend-badge">✓ Ami</div></div></div><div class="friend-actions"><button class="primary" onclick="openFriendConversation(${user.id})">✉ Écrire</button><button class="secondary" onclick="viewDirectoryProfile(${user.id})">Voir le profil</button></div>`).join("");
+html+=`<div class="actions"><button class="secondary" onclick="closeModal()">Fermer</button></div>`;openModal(html);
+}
+function openFriendConversation(id){
+const user=directoryUsers.find(u=>u.id===id),contact=contacts.find(c=>c.friendId===id);if(!user||!contact)return;closeModal();openChat('contact',contact.id);
+}
+
+/* MODIFIER LE CONTACT */
+function editContact(){
+if(!activeChat||activeChat.type!=="contact")return;const c=contacts.find(x=>x.id===activeChat.id);if(!c)return;editingPhoto=c.photo||"";
+openModal(`<h3>Modifier le contact</h3><div class="photo-preview" id="contactPhotoPreview">${avatarHTML(c.name,c.photo)}</div><label class="field-label">Choisir une photo</label><input id="contactPhotoFile" type="file" accept="image/*" onchange="previewContactPhoto(event)"><p class="item-sub">Image de 5 Mo maximum.</p><div class="actions"><button class="secondary" onclick="removeContactPhoto()">Retirer la photo</button></div><label class="field-label">Nom du contact</label><input id="editContactName" value="${escapeHTML(c.name)}"><label class="field-label">Numéro de téléphone</label><input id="editContactPhone" type="tel" value="${escapeHTML(c.phone)}"><div class="actions"><button class="primary" onclick="saveContactEdit(${c.id})">Enregistrer</button><button class="secondary" onclick="closeModal()">Annuler</button></div>`);
+}
+function previewContactPhoto(event){
+const file=event.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Choisis une image.");event.target.value="";return}if(file.size>5*1024*1024){alert("La photo doit faire 5 Mo maximum.");event.target.value="";return}
+const reader=new FileReader();reader.onload=e=>{editingPhoto=e.target.result;document.getElementById('contactPhotoPreview').innerHTML=avatarHTML("Photo",editingPhoto)};reader.readAsDataURL(file);
+}
+function removeContactPhoto(){editingPhoto="";const name=document.getElementById('editContactName').value||"?";document.getElementById('contactPhotoPreview').innerHTML=avatarHTML(name,"");document.getElementById('contactPhotoFile').value=""}
+function saveContactEdit(id){
+const c=contacts.find(x=>x.id===id);if(!c)return;const name=document.getElementById('editContactName').value.trim(),raw=document.getElementById('editContactPhone').value.trim();
+if(!name||!raw){alert("Remplis le nom et le numéro.");return}const phone=normalizePhone(raw),count=phone.replace(/\D/g,"").length;
+if(count<8||count>15){alert("Vérifie le numéro.");return}if(contacts.some(x=>x.id!==id&&x.phone===phone)){alert("Ce numéro est déjà utilisé.");return}
+c.name=name;c.phone=phone;c.photo=editingPhoto;closeModal();renderContacts();renderStatuses();updateChatHeader();alert("Contact modifié avec succès !");
+}
+function updateChatHeader(){
+if(!activeChat)return;const item=activeChat.type==="contact"?contacts.find(x=>x.id===activeChat.id):groups.find(x=>x.id===activeChat.id);if(!item)return;
+document.getElementById('chatTitle').textContent=item.name;const avatar=document.getElementById('chatAvatar');
+if(activeChat.type==="contact"){avatar.innerHTML=item.photo?`<img src="${item.photo}" alt="Photo">`:escapeHTML(initials(item.name));document.getElementById('chatPresence').textContent=item.blocked?"Contact bloqué":item.phone||"Conversation";document.getElementById('blockedNotice').classList.toggle('hidden',!item.blocked)}
+else{avatar.innerHTML=item.photo?`<img src="${item.photo}" alt="Photo">`:"♧";document.getElementById('chatPresence').textContent=(item.members||1)+" membre(s) · Communauté CONNECT";document.getElementById('blockedNotice').classList.add('hidden')}
+}
+
+/* BLOQUER, MASQUER, SIGNALER */
+function toggleBlockContact(){
+if(!activeChat||activeChat.type!=="contact")return;const c=contacts.find(x=>x.id===activeChat.id);if(!c)return;
+if(!c.blocked){if(!confirm("Bloquer "+c.name+" ? La conversation sera désactivée dans cette démonstration."))return;c.blocked=true}
+else{if(!confirm("Débloquer "+c.name+" ?"))return;c.blocked=false}
+renderContacts();renderStatuses();updateChatHeader();renderMessages();openContactOptions();
+}
+function toggleHideContactStatus(){
+if(!activeChat||activeChat.type!=="contact")return;const c=contacts.find(x=>x.id===activeChat.id);if(!c)return;c.hideStatus=!c.hideStatus;renderStatuses();renderContacts();
+const message=c.hideStatus?"Les statuts de "+c.name+" sont maintenant masqués.":"Les statuts de "+c.name+" sont de nouveau visibles.";openContactOptions();alert(message);
+}
+function reportContact(){
+if(!activeChat||activeChat.type!=="contact")return;const c=contacts.find(x=>x.id===activeChat.id);if(!c)return;
+openModal(`<h3>Signaler ${escapeHTML(c.name)}</h3><p class="report-note">Choisis le motif qui décrit le mieux le problème. Dans cette démonstration, le signalement reste enregistré uniquement dans cette page.</p><label class="field-label">Motif du signalement</label><select id="reportReason"><option>Messages inappropriés</option><option>Harcèlement ou intimidation</option><option>Faux profil</option><option>Spam ou publicité répétée</option><option>Autre problème</option></select><label class="field-label">Explication facultative</label><textarea id="reportDetails" placeholder="Explique brièvement le problème..."></textarea><div class="actions"><button class="danger" onclick="submitReport(${c.id})">Envoyer le signalement</button><button class="secondary" onclick="closeModal()">Annuler</button></div>`);
+}
+function submitReport(id){
+const c=contacts.find(x=>x.id===id);if(!c)return;reports.push({contactId:id,contactName:c.name,reason:document.getElementById('reportReason').value,details:document.getElementById('reportDetails').value.trim(),date:new Date().toLocaleString()});closeModal();alert("Signalement enregistré dans cette démonstration. Il n'est pas encore envoyé à une équipe de modération.");
+}
+function deleteContact(){
+if(!activeChat||activeChat.type!=="contact")return;const c=contacts.find(x=>x.id===activeChat.id);if(!c)return;
+if(confirm("Veux-tu vraiment supprimer "+c.name+" de tes contacts ?")){contacts=contacts.filter(x=>x.id!==c.id);statuses=statuses.filter(s=>s.ownerId!==c.id);closeModal();closeConversation();renderStatuses();alert("Contact supprimé.")}
+}
+
+/* GROUPES */
+function openCreateGroup(){
+editingGroupPhoto="";
+openModal(`<h3>＋ Créer un groupe</h3><p class="item-sub">Donne un nom à ton groupe et personnalise son apparence.</p><div class="group-photo-preview" id="groupPhotoPreview">♧</div><label class="field-label">Photo du groupe</label><input id="groupPhotoFile" type="file" accept="image/*" onchange="previewGroupPhoto(event)"><p class="status-hint">Image de 5 Mo maximum. La photo est facultative.</p><label class="field-label">Nom du groupe *</label><input id="groupName" maxlength="40" placeholder="Exemple : Amis du quartier"><label class="field-label">Description</label><textarea id="groupDescription" maxlength="180" placeholder="De quoi parle ce groupe ?"></textarea><div class="actions"><button class="primary" onclick="createGroup()">Créer le groupe</button><button class="secondary" onclick="closeModal()">Annuler</button></div>`);
+}
+function previewGroupPhoto(event){
+const file=event.target.files[0];if(!file)return;
+if(!file.type.startsWith("image/")){alert("Choisis une image.");event.target.value="";return}
+if(file.size>5*1024*1024){alert("La photo doit faire 5 Mo maximum.");event.target.value="";return}
+const reader=new FileReader();reader.onload=e=>{editingGroupPhoto=e.target.result;const preview=document.getElementById("groupPhotoPreview");if(preview)preview.innerHTML=`<img src="${editingGroupPhoto}" alt="Photo du groupe">`;};reader.readAsDataURL(file);
+}
+function createGroup(){
+const name=document.getElementById("groupName")?.value.trim()||"",description=document.getElementById("groupDescription")?.value.trim()||"";
+if(!name){alert("Donne un nom au groupe.");return}
+groups.unshift({id:Date.now()+Math.random(),name,description,photo:editingGroupPhoto,messages:[],members:1,createdAt:Date.now()});
+editingGroupPhoto="";closeModal();renderGroups();alert("Ton groupe a été créé !");
+}
+function renderGroups(){
+const box=document.getElementById("groupList");if(!box)return;
+const query=(document.getElementById("groupSearch")?.value||"").toLowerCase().trim();
+const filtered=groups.filter(g=>(g.name||"").toLowerCase().includes(query)||(g.description||"").toLowerCase().includes(query));
+const count=document.getElementById("groupsCount");if(count)count.textContent=groups.length+" groupe"+(groups.length>1?"s":"");
+if(!filtered.length){box.innerHTML=groups.length?`<div class="group-empty"><div class="group-empty-icon">⌕</div>Aucun groupe ne correspond à ta recherche.</div>`:`<div class="group-empty"><div class="group-empty-icon">♧</div><strong>Aucun groupe pour le moment</strong><br>Crée ton premier groupe pour commencer à rassembler ta communauté.</div>`;return}
+box.innerHTML=filtered.map(g=>{
+const last=g.messages?.[g.messages.length-1],preview=last?(last.text||"Pièce jointe"):g.description||"Bienvenue dans ce groupe CONNECT",time=last?.time||"";
+return `<div class="group-row" onclick="openChat('group',${g.id})"><div class="group-row-avatar">${g.photo?`<img src="${g.photo}" alt="Photo du groupe">`:"♧"}</div><div class="group-row-main"><div class="group-row-title">${escapeHTML(g.name)}</div><div class="group-row-preview">${escapeHTML(preview)}</div><div class="group-row-meta"><span>♧ ${g.members||1} membre(s)</span><span>·</span><span>Communauté</span></div></div><div class="group-row-time">${escapeHTML(time)}</div><button class="group-options-button" title="Options du groupe" onclick="event.stopPropagation();openGroupOptions(${g.id})">⋮</button></div>`;
+}).join("");
+}
+function openGroupOptions(id){
+const g=groups.find(x=>x.id===id);if(!g)return;
+openModal(`<h3>Options du groupe</h3><div class="group-photo-preview">${g.photo?`<img src="${g.photo}" alt="Photo du groupe">`:"♧"}</div><strong style="display:block;text-align:center">${escapeHTML(g.name)}</strong><p class="item-sub" style="text-align:center">${g.members||1} membre(s)</p><div class="actions"><button class="primary" onclick="editGroup(${g.id})">✎ Modifier le groupe</button><button class="danger" onclick="deleteGroup(${g.id})">Supprimer le groupe</button><button class="secondary" onclick="closeModal()">Fermer</button></div>`);
+}
+function editGroup(id){
+const g=groups.find(x=>x.id===id);if(!g)return;editingGroupPhoto=g.photo||"";
+openModal(`<h3>Modifier le groupe</h3><div class="group-photo-preview" id="groupPhotoPreview">${g.photo?`<img src="${g.photo}" alt="Photo du groupe">`:"♧"}</div><label class="field-label">Changer la photo</label><input id="groupPhotoFile" type="file" accept="image/*" onchange="previewGroupPhoto(event)"><div class="actions"><button class="secondary" onclick="removeGroupPhoto()">Retirer la photo</button></div><label class="field-label">Nom du groupe</label><input id="editGroupName" maxlength="40" value="${escapeHTML(g.name)}"><label class="field-label">Description</label><textarea id="editGroupDescription" maxlength="180">${escapeHTML(g.description||"")}</textarea><div class="actions"><button class="primary" onclick="saveGroupEdit(${g.id})">Enregistrer</button><button class="secondary" onclick="closeModal()">Annuler</button></div>`);
+}
+function removeGroupPhoto(){editingGroupPhoto="";const preview=document.getElementById("groupPhotoPreview");if(preview)preview.innerHTML="♧";const input=document.getElementById("groupPhotoFile");if(input)input.value=""}
+function saveGroupEdit(id){
+const g=groups.find(x=>x.id===id);if(!g)return;const name=document.getElementById("editGroupName").value.trim(),description=document.getElementById("editGroupDescription").value.trim();
+if(!name){alert("Le nom du groupe est obligatoire.");return}
+g.name=name;g.description=description;g.photo=editingGroupPhoto;editingGroupPhoto="";closeModal();renderGroups();if(activeChat?.type==="group"&&activeChat.id===id)updateChatHeader();alert("Les informations du groupe ont été modifiées.");
+}
+function deleteGroup(id){
+const g=groups.find(x=>x.id===id);if(!g)return;
+if(!confirm("Veux-tu vraiment supprimer le groupe « "+g.name+" » ?"))return;
+groups=groups.filter(x=>x.id!==id);closeModal();if(activeChat?.type==="group"&&activeChat.id===id)closeConversation();renderGroups();alert("Le groupe a été supprimé.");
+}/* CONVERSATIONS */
+function openChat(type,id){
+activeChat={type,id};const item=type==="contact"?contacts.find(x=>x.id===id):groups.find(x=>x.id===id);if(!item)return;updateChatHeader();document.getElementById('conversation').style.display="flex";renderMessages();
+}
+function closeConversation(){document.getElementById('conversation').style.display="none";activeChat=null;renderContacts();renderGroups()}
+function currentMessages(){
+if(!activeChat)return[];const item=activeChat.type==="contact"?contacts.find(x=>x.id===activeChat.id):groups.find(x=>x.id===activeChat.id);return item?item.messages:[];
+}
+function isActiveContactBlocked(){if(!activeChat||activeChat.type!=="contact")return false;const c=contacts.find(x=>x.id===activeChat.id);return!!c?.blocked}
+function renderMessages(){
+const box=document.getElementById('chatMessages');box.innerHTML=currentMessages().map(m=>`<div class="bubble ${m.me?'me':''}">${m.text?escapeHTML(m.text):""}${m.file||""}${m.audio?`<audio controls src="${m.audio}" style="max-width:220px"></audio>`:""}<small>${m.time||""} ${m.me?(m.read?"✓✓":"✓"):""}</small></div>`).join("");box.scrollTop=box.scrollHeight;
+}
+function sendMessage(){
+if(isActiveContactBlocked()){alert("Ce contact est bloqué. Débloque-le pour reprendre la conversation.");return}
+const input=document.getElementById('messageInput'),text=input.value.trim();if(!text||!activeChat)return;
+currentMessages().push({text,me:true,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),read:false});input.value="";renderMessages();renderContacts();renderGroups();
+}
+function simulateReply(){
+if(!activeChat)return;if(isActiveContactBlocked()){alert("Impossible de simuler une réponse : ce contact est bloqué.");return}
+currentMessages().push({text:"Bonjour ! Ceci est une réponse de démonstration.",me:false,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});renderMessages();renderGroups();
+}
+function simulateRead(){currentMessages().forEach(m=>{if(m.me)m.read=true});renderMessages()}
+function sendAttachment(){
+const file=document.getElementById('attachment').files[0];if(!file||!activeChat)return;
+if(isActiveContactBlocked()){alert("Ce contact est bloqué.");document.getElementById('attachment').value="";return}
+const url=URL.createObjectURL(file);
+if(file.type.startsWith("image/"))currentMessages().push({text:"",file:`<img src="${url}" style="max-width:190px;border-radius:10px">`,me:true,time:"Maintenant"});
+else if(file.type.startsWith("video/"))currentMessages().push({text:"",file:`<video src="${url}" controls style="max-width:190px"></video>`,me:true,time:"Maintenant"});
+renderMessages();renderGroups();document.getElementById('attachment').value="";
+}
+
+/* AUDIO DES MESSAGES */
+async function startRecording(){
+if(isActiveContactBlocked()){alert("Ce contact est bloqué.");return}
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){alert("L'enregistrement audio n'est pas disponible ici.");return}
+if(!activeChat)return;
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true});audioChunks=[];mediaRecorder=new MediaRecorder(stream);
+mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+mediaRecorder.onstop=()=>{const blob=new Blob(audioChunks,{type:'audio/webm'}),url=URL.createObjectURL(blob);currentMessages().push({audio:url,me:true,time:"Maintenant"});renderMessages();renderGroups();stream.getTracks().forEach(t=>t.stop());document.getElementById('recordingBar').classList.add('hidden')};
+mediaRecorder.start();document.getElementById('recordingBar').classList.remove('hidden');
+}catch(e){alert("Autorise le microphone pour enregistrer un message audio.")}
+}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=="inactive")mediaRecorder.stop()}
+
+/* OUTIL POUR LIRE LES FICHIERS */
+function readStatusFile(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();reader.onload=e=>resolve(e.target.result);reader.onerror=()=>reject(new Error("Lecture impossible"));reader.readAsDataURL(file);
+});
+}
+
+/* FABRIQUER DES SONS ORIGINAUX */
+function createMusicWav(trackId){
+const sampleRate=22050,duration=9,totalSamples=sampleRate*duration;
+const buffer=new ArrayBuffer(44+totalSamples*2),view=new DataView(buffer);
+function writeString(offset,str){for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i))}
+writeString(0,"RIFF");view.setUint32(4,36+totalSamples*2,true);writeString(8,"WAVE");writeString(12,"fmt ");
+view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);view.setUint32(24,sampleRate,true);view.setUint32(28,sampleRate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);writeString(36,"data");view.setUint32(40,totalSamples*2,true);
+const patterns={afro:[261.63,329.63,392,440,392,329.63,293.66,349.23],soft:[220,261.63,329.63,392,329.63,261.63,246.94,293.66],urban:[146.83,196,220,293.66,220,196,164.81,246.94]};
+const notes=patterns[trackId]||patterns.afro;
+for(let i=0;i<totalSamples;i++){
+const time=i/sampleRate,beat=Math.floor(time*2)%notes.length,local=(time*2)%1,frequency=notes[beat];
+const fadeIn=Math.min(1,time/0.15),fadeOut=Math.min(1,(duration-time)/0.5),envelope=Math.min(1,local*8)*fadeIn*fadeOut;
+let sample=Math.sin(2*Math.PI*frequency*time)*0.24;sample+=Math.sin(2*Math.PI*(frequency/2)*time)*0.08;
+if(trackId==="urban")sample+=Math.sin(2*Math.PI*frequency*2*time)*0.04;
+if(trackId==="afro")sample+=Math.sin(2*Math.PI*frequency*1.5*time)*0.035;
+sample*=envelope;view.setInt16(44+i*2,Math.max(-1,Math.min(1,sample))*32767,true);
+}
+return new Blob([buffer],{type:"audio/wav"});
+}
+function renderMusicCatalog(){
+const box=document.getElementById("musicCatalog");if(!box)return;
+const query=(document.getElementById("musicSearch")?.value||"").toLowerCase().trim();
+const filtered=musicTracks.filter(t=>(t.name+" "+t.description+" "+t.style).toLowerCase().includes(query));
+box.innerHTML=filtered.length?filtered.map(track=>`<div class="music-track"><div class="music-cover">♫</div><div class="music-track-info"><strong>${escapeHTML(track.name)}</strong><small>${escapeHTML(track.description)} · ${track.style} · 9 secondes</small></div><div class="music-track-actions"><button class="secondary" onclick="listenToMusic('${track.id}')">▶ Écouter</button><button class="primary" onclick="addMusicToStatus('${track.id}')">＋ Statut</button></div></div>`).join(""):`<div class="empty" style="padding:20px">Aucune musique trouvée.</div>`;
+}
+function listenToMusic(trackId){
+const track=musicTracks.find(t=>t.id===trackId);if(!track)return;
+try{if(activeMusicUrl)URL.revokeObjectURL(activeMusicUrl);const blob=createMusicWav(trackId);activeMusicUrl=URL.createObjectURL(blob);const audio=new Audio(activeMusicUrl);audio.play().catch(()=>alert("Clique à nouveau sur Écouter pour lancer le son."));}
+catch(error){alert("Impossible de lire ce morceau sur ce navigateur.")}
+}
+async function addMusicToStatus(trackId){
+const track=musicTracks.find(t=>t.id===trackId);if(!track)return;
+try{
+const audioBlob=createMusicWav(trackId),audioUrl=await readStatusFile(audioBlob);
+statuses.unshift({id:Date.now()+Math.random(),text:"♫ "+track.name,mediaUrl:"",fileType:"",audioUrl,audioName:track.name+".wav",time:"À l'instant",createdAt:Date.now(),name:profile.name,photo:profile.photo,ownerId:null,seen:false,views:0});
+renderStatuses();alert(track.name+" a été ajouté à ton statut !");
+}catch(error){alert("Impossible d'ajouter cette musique à ton statut.")}
+}
+
+/* STATUT PERSONNEL AVEC MUSIQUE */
+/* STATUT PERSONNEL AVEC ENREGISTREMENT VOCAL */
+function openStatusComposer(){
+cleanupStatusRecording();
+closeStatusViewer();
+statusPreviewUrl="";
+statusAudioPreviewUrl="";
+
+openModal(`
+<h3>＋ Créer un statut</h3>
+<p class="item-sub">Partage un message, une photo, une vidéo ou une musique.</p>
+
+<label class="field-label">Ton message</label>
+<textarea id="statusText" maxlength="500" placeholder="Quoi de neuf aujourd'hui ?"></textarea>
+
+<label class="field-label">Ajouter une photo ou une vidéo</label>
+<input id="statusFile" type="file" accept="image/*,video/*" onchange="previewStatusFile(event)">
+<div id="statusFilePreview"></div>
+
+<label class="field-label">Ajouter une musique ou un fichier audio</label>
+<input id="statusAudioFile" type="file" accept="audio/*" onchange="previewStatusAudio(event)">
+<div id="statusAudioPreview"></div>
+
+<label class="field-label">🎙️ Enregistrer un vocal (60 secondes maximum)</label>
+
+<div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin:10px 0">
+<div id="statusRecordingInfo" class="item-sub">Aucun vocal enregistré.</div>
+<div id="statusRecordingPreview"></div>
+
+<div class="actions">
+<button type="button" class="primary" id="statusRecordButton" onclick="startStatusRecording()">● Enregistrer</button>
+<button type="button" class="secondary" id="statusStopButton" onclick="stopStatusRecording()" disabled>■ Arrêter</button>
+<button type="button" class="secondary" id="statusRestartButton" onclick="restartStatusRecording()" style="display:none">↻ Recommencer</button>
+<button type="button" class="secondary" id="statusDeleteButton" onclick="deleteStatusRecording()" style="display:none">Supprimer le vocal</button>
+</div>
+</div>
+
+<p class="status-hint">Tu peux combiner un texte, une image, une vidéo ou un fichier audio.</p>
+
+<div class="actions">
+<button class="primary" onclick="addStatus()">Publier mon statut</button>
+<button class="secondary" onclick="closeModal()">Annuler</button>
+</div>
+`);
+}
+closeStatusViewer();statusPreviewUrl="";statusAudioPreviewUrl="";
+
+function previewStatusFile(event){
+const file=event.target.files[0],box=document.getElementById('statusFilePreview');if(!file||!box)return;
+if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){alert("Choisis une image ou une vidéo.");event.target.value="";return}
+if(file.size>10*1024*1024){alert("Le fichier doit faire 10 Mo maximum.");event.target.value="";return}
+if(statusPreviewUrl)URL.revokeObjectURL(statusPreviewUrl);statusPreviewUrl=URL.createObjectURL(file);
+box.innerHTML=file.type.startsWith("image/")?`<img class="status-create-preview" src="${statusPreviewUrl}" alt="Aperçu du statut">`:`<video class="status-create-preview" src="${statusPreviewUrl}" controls></video>`;
+}
+function previewStatusAudio(event){
+const file=event.target.files[0],box=document.getElementById('statusAudioPreview');if(!file||!box)return;
+if(!file.type.startsWith("audio/")){alert("Choisis un fichier audio.");event.target.value="";return}
+if(file.size>10*1024*1024){alert("Le fichier audio doit faire 10 Mo maximum.");event.target.value="";return}
+if(statusAudioPreviewUrl)URL.revokeObjectURL(statusAudioPreviewUrl);statusAudioPreviewUrl=URL.createObjectURL(file);
+box.innerHTML=`<div class="status-viewer-audio"><div class="music-icon">♫</div><strong>${escapeHTML(file.name)}</strong><audio controls src="${statusAudioPreviewUrl}"></audio></div>`;
+}/* ENREGISTREMENT VOCAL DES STATUTS */
+function updateStatusRecordingUI(){
+const info=document.getElementById("statusRecordingInfo");
+const record=document.getElementById("statusRecordButton");
+const stop=document.getElementById("statusStopButton");
+if(info)info.textContent="Enregistrement : "+String(Math.floor(statusRecordingSeconds/60)).padStart(2,"0")+":"+String(statusRecordingSeconds%60).padStart(2,"0")+" / 01:00";
+if(record)record.disabled=!!statusRecordingTimer;
+if(stop)stop.disabled=!statusRecordingTimer;
+}
+
+async function startStatusRecording(){
+if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+alert("Ton navigateur ne permet pas l'enregistrement vocal ici.");
+return;
+}
+if(statusRecorder&&statusRecorder.state==="recording")return;
+deleteStatusRecording();
+
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+if(document.getElementById("modal")?.style.display==="none"){
+stream.getTracks().forEach(track=>track.stop());
+return;
+}
+statusRecordingStream=stream;
+try{statusRecorder=new MediaRecorder(stream,{mimeType:"audio/webm"});}
+catch(e){statusRecorder=new MediaRecorder(stream);}
+
+statusRecordingChunks=[];
+const recorder=statusRecorder;
+
+recorder.ondataavailable=e=>{
+if(e.data&&e.data.size)statusRecordingChunks.push(e.data);
+};
+
+recorder.onstop=async()=>{
+clearInterval(statusRecordingTimer);
+statusRecordingTimer=null;
+const blob=new Blob(statusRecordingChunks,{type:recorder.mimeType||"audio/webm"});
+stream.getTracks().forEach(track=>track.stop());
+statusRecordingStream=null;
+statusRecorder=null;
+
+if(blob.size){
+try{
+statusRecordedAudioData=await readStatusFile(blob);
+statusRecordedAudioName="Vocal_CONNECT.webm";
+statusRecordingPreviewUrl=URL.createObjectURL(blob);
+renderStatusRecordingPreview();
+}catch(e){alert("Impossible de préparer le vocal.");}
+}
+statusRecordingChunks=[];
+};
+
+statusRecordingSeconds=0;
+recorder.start();
+statusRecordingTimer=setInterval(()=>{
+statusRecordingSeconds++;
+updateStatusRecordingUI();
+if(statusRecordingSeconds>=60)stopStatusRecording();
+},1000);
+updateStatusRecordingUI();
+
+}catch(e){
+alert("Autorise le microphone dans ton navigateur pour enregistrer le vocal.");
+}
+}
+
+function stopStatusRecording(){
+if(statusRecorder&&statusRecorder.state==="recording"){
+statusRecorder.stop();
+}
+}
+
+function renderStatusRecordingPreview(){
+const info=document.getElementById("statusRecordingInfo");
+const preview=document.getElementById("statusRecordingPreview");
+const restart=document.getElementById("statusRestartButton");
+const del=document.getElementById("statusDeleteButton");
+const record=document.getElementById("statusRecordButton");
+const stop=document.getElementById("statusStopButton");
+
+if(info)info.textContent="Vocal enregistré : prêt à être écouté.";
+if(preview&&statusRecordingPreviewUrl){
+preview.innerHTML='<audio controls style="width:100%;margin:10px 0" src="'+statusRecordingPreviewUrl+'"></audio>';
+}
+if(restart)restart.style.display="inline-block";
+if(del)del.style.display="inline-block";
+if(record)record.disabled=false;
+if(stop)stop.disabled=true;
+}
+
+function restartStatusRecording(){
+deleteStatusRecording();
+startStatusRecording();
+}
+
+function deleteStatusRecording(){
+if(statusRecordingPreviewUrl){
+URL.revokeObjectURL(statusRecordingPreviewUrl);
+statusRecordingPreviewUrl="";
+}
+statusRecordedAudioData="";
+statusRecordedAudioName="";
+statusRecordingChunks=[];
+statusRecordingSeconds=0;
+
+const info=document.getElementById("statusRecordingInfo");
+const preview=document.getElementById("statusRecordingPreview");
+const restart=document.getElementById("statusRestartButton");
+const del=document.getElementById("statusDeleteButton");
+const record=document.getElementById("statusRecordButton");
+const stop=document.getElementById("statusStopButton");
+
+if(info)info.textContent="Aucun vocal enregistré.";
+if(preview)preview.innerHTML="";
+if(restart)restart.style.display="none";
+if(del)del.style.display="none";
+if(record)record.disabled=false;
+if(stop)stop.disabled=true;
+}
+
+function cleanupStatusRecording(){
+if(statusRecordingTimer){
+clearInterval(statusRecordingTimer);
+statusRecordingTimer=null;
+}
+if(statusRecorder){
+const recorder=statusRecorder;
+statusRecorder=null;
+recorder.ondataavailable=null;
+recorder.onstop=null;
+try{if(recorder.state!=="inactive")recorder.stop();}catch(e){}
+}
+if(statusRecordingStream){
+statusRecordingStream.getTracks().forEach(track=>track.stop());
+statusRecordingStream=null;
+}
+if(statusRecordingPreviewUrl){
+URL.revokeObjectURL(statusRecordingPreviewUrl);
+statusRecordingPreviewUrl="";
+}
+statusRecordingChunks=[];
+statusRecordedAudioData="";
+statusRecordedAudioName="";
+statusRecordingSeconds=0;
+}async function addStatus(){
+const text=document.getElementById('statusText')?.value.trim()||"";
+const file=document.getElementById('statusFile')?.files[0]||null;
+const audioFile=document.getElementById('statusAudioFile')?.files[0]||null;
+
+if(!text&&!file&&!audioFile&&!statusRecordedAudioData){
+alert("Écris un message ou choisis un média ou enregistre un vocal.");
+return;
+}
+
+if(file&&file.size>10*1024*1024){
+alert("Le fichier doit faire 10 Mo maximum.");
+return;
+}
+
+if(audioFile&&(!audioFile.type.startsWith("audio/")||audioFile.size>10*1024*1024)){
+alert("Vérifie ton fichier audio. Taille maximale : 10 Mo.");
+return;
+}
+
+try{
+const mediaUrl=file?await readStatusFile(file):"";
+const audioUrl=audioFile?await readStatusFile(audioFile):statusRecordedAudioData;
+const audioName=audioFile?audioFile.name:(statusRecordedAudioName||"Statut vocal CONNECT");
+
+statuses.unshift({
+id:Date.now()+Math.random(),
+text,
+mediaUrl,
+fileType:file?(file.type.startsWith("image/")?"image":"video"):"",
+audioUrl,
+audioName,
+time:"À l'instant",
+createdAt:Date.now(),
+name:profile.name,
+photo:profile.photo,
+ownerId:null,
+seen:false,
+views:0
+});
+
+closeModal();
+renderStatuses();
+alert("Ton statut a été publié !");
+
+}catch(e){
+alert("Impossible de lire un des fichiers. Essaie à nouveau.");
+}
+}
+const text=document.getElementById('statusText')?.value.trim()||"",file=document.getElementById('statusFile')?.files[0]||null,audioFile=document.getElementById('statusAudioFile')?.files[0]||null;
+async function addStatus(){
+const text=document.getElementById('statusText')?.value.trim()||"";
+const file=document.getElementById('statusFile')?.files[0]||null;
+const audioFile=document.getElementById('statusAudioFile')?.files[0]||null;
+
+if(!text&&!file&&!audioFile&&!statusRecordedAudioData){
+alert("Écris un message ou choisis un média ou enregistre un vocal.");
+return;
+}
+
+if(file&&file.size>10*1024*1024){
+alert("Le fichier doit faire 10 Mo maximum.");
+return;
+}
+
+if(audioFile&&(!audioFile.type.startsWith("audio/")||audioFile.size>10*1024*1024)){
+alert("Vérifie ton fichier audio. Taille maximale : 10 Mo.");
+return;
+}
+
+try{
+const mediaUrl=file?await readStatusFile(file):"";
+const audioUrl=audioFile?await readStatusFile(audioFile):statusRecordedAudioData;
+const audioName=audioFile?audioFile.name:(statusRecordedAudioName||"Vocal CONNECT");
+
+statuses.unshift({
+id:Date.now()+Math.random(),
+text,
+mediaUrl,
+fileType:file?(file.type.startsWith("image/")?"image":"video"):"",
+audioUrl,
+audioName,
+time:"À l'instant",
+createdAt:Date.now(),
+name:profile.name,
+photo:profile.photo,
+ownerId:null,
+seen:false,
+views:0
+});
+
+closeModal();
+renderStatuses();
+alert("Ton statut a été publié !");
+
+}catch(e){
+alert("Impossible de lire un des fichiers. Essaie à nouveau.");
+}
+}
+
+/* STATUT DE DÉMONSTRATION D'UN CONTACT */
+function openDemoContactStatusComposer(){
+closeStatusViewer();const available=contacts.filter(c=>!c.blocked&&!c.hideStatus);
+if(!contacts.length){alert("Ajoute d'abord un contact ou accepte une demande d'ami.");return}
+if(!available.length){alert("Aucun contact disponible. Vérifie si tes contacts sont bloqués ou si leurs statuts sont masqués.");return}
+demoStatusPreviewUrl="";demoStatusAudioPreviewUrl="";
+const options=available.map(c=>`<option value="${c.id}">${escapeHTML(c.name)}</option>`).join("");
+openModal(`<h3>＋ Statut d'un contact (démo)</h3><p class="item-sub">Crée un exemple de statut pour tester l'affichage. Cela ne publie rien chez ton contact.</p><label class="field-label">Choisir le contact</label><select id="demoStatusOwner">${options}</select><label class="field-label">Message du statut</label><textarea id="demoStatusText" maxlength="500" placeholder="Écris un message de démonstration..."></textarea><label class="field-label">Ajouter une photo ou une vidéo</label><input id="demoStatusFile" type="file" accept="image/*,video/*" onchange="previewDemoContactStatusFile(event)"><div id="demoStatusFilePreview"></div><label class="field-label">Ajouter une musique ou un fichier audio</label><input id="demoStatusAudioFile" type="file" accept="audio/*" onchange="previewDemoContactAudio(event)"><div id="demoStatusAudioPreview"></div><p class="status-hint">Taille maximale : 10 Mo par fichier.</p><div class="actions"><button class="primary" onclick="publishDemoContactStatus()">Créer le statut de démonstration</button><button class="secondary" onclick="closeModal()">Annuler</button></div>`);
+}
+function previewDemoContactStatusFile(event){
+const file=event.target.files[0],box=document.getElementById('demoStatusFilePreview');if(!file||!box)return;
+if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){alert("Choisis une image ou une vidéo.");event.target.value="";return}
+if(file.size>10*1024*1024){alert("Le fichier doit faire 10 Mo maximum.");event.target.value="";return}
+if(demoStatusPreviewUrl)URL.revokeObjectURL(demoStatusPreviewUrl);demoStatusPreviewUrl=URL.createObjectURL(file);
+box.innerHTML=file.type.startsWith("image/")?`<img class="status-create-preview" src="${demoStatusPreviewUrl}" alt="Aperçu du statut">`:`<video class="status-create-preview" src="${demoStatusPreviewUrl}" controls></video>`;
+}
+function previewDemoContactAudio(event){
+const file=event.target.files[0],box=document.getElementById('demoStatusAudioPreview');if(!file||!box)return;
+if(!file.type.startsWith("audio/")){alert("Choisis un fichier audio.");event.target.value="";return}
+if(file.size>10*1024*1024){alert("Le fichier audio doit faire 10 Mo maximum.");event.target.value="";return}
+if(demoStatusAudioPreviewUrl)URL.revokeObjectURL(demoStatusAudioPreviewUrl);demoStatusAudioPreviewUrl=URL.createObjectURL(file);
+box.innerHTML=`<div class="status-viewer-audio"><div class="music-icon">♫</div><strong>${escapeHTML(file.name)}</strong><audio controls src="${demoStatusAudioPreviewUrl}"></audio></div>`;
+}
+async function publishDemoContactStatus(){
+const ownerId=Number(document.getElementById('demoStatusOwner')?.value),owner=contacts.find(c=>c.id===ownerId);
+const text=document.getElementById('demoStatusText')?.value.trim()||"",file=document.getElementById('demoStatusFile')?.files[0]||null,audioFile=document.getElementById('demoStatusAudioFile')?.files[0]||null;
+if(!owner){alert("Choisis un contact valide.");return}
+if(owner.blocked||owner.hideStatus){alert("Ce contact est bloqué ou ses statuts sont masqués.");return}
+if(!text&&!file&&!audioFile){alert("Écris un message ou choisis un média ou une musique.");return}
+if(file&&file.size>10*1024*1024){alert("Le fichier doit faire 10 Mo maximum.");return}
+if(audioFile&&(!audioFile.type.startsWith("audio/")||audioFile.size>10*1024*1024)){alert("Vérifie ton fichier audio. Taille maximale : 10 Mo.");return}
+try{
+const mediaUrl=file?await readStatusFile(file):"",audioUrl=audioFile?await readStatusFile(audioFile):"";
+statuses.unshift({id:Date.now()+Math.random(),text,mediaUrl,fileType:file?(file.type.startsWith("image/")?"image":"video"):"",audioUrl,audioName:audioFile?audioFile.name:"",time:"À l'instant",createdAt:Date.now(),name:owner.name,photo:owner.photo||"",ownerId:owner.id,seen:false,views:0});
+closeModal();renderStatuses();alert("Statut de démonstration créé pour "+owner.name+" !");
+}catch(e){alert("Impossible de lire un des fichiers. Essaie à nouveau.")}
+}
+
+/* AFFICHAGE DES STATUTS */
+function renderStatuses(){
+const myAvatar=document.getElementById('myStatusAvatar');if(myAvatar)myAvatar.innerHTML=avatarHTML(profile.name,profile.photo);
+const own=statuses.filter(s=>!s.ownerId),lastOwn=own[0],description=document.getElementById('myStatusDescription');
+if(description)description.textContent=lastOwn?(lastOwn.text||(lastOwn.audioUrl?"♫ "+lastOwn.audioName:lastOwn.fileType==="image"?"Photo publiée":"Vidéo publiée"))+" · "+lastOwn.time:"Partage une photo, une vidéo, une musique ou un message.";
+const visible=statuses.filter(s=>{if(!s.ownerId)return false;const owner=contacts.find(c=>c.id===s.ownerId);return!!owner&&!owner.blocked&&!owner.hideStatus;});
+const recent=visible.filter(s=>!s.seen),seen=visible.filter(s=>s.seen);
+const recentBox=document.getElementById('recentStatusList'),seenBox=document.getElementById('seenStatusList');if(!recentBox||!seenBox)return;
+recentBox.innerHTML=recent.length?recent.map(s=>statusRowHTML(s,false)).join(""):`<div class="empty">Aucun nouveau statut pour le moment.<br>Les statuts de tes contacts apparaîtront ici lorsqu'ils seront disponibles.</div>`;
+seenBox.innerHTML=seen.length?seen.map(s=>statusRowHTML(s,true)).join(""):`<div class="empty" style="padding:18px">Aucun statut déjà vu.</div>`;
+}
+function statusRowHTML(s,seen){
+const preview=s.text||(s.audioUrl?"♫ "+(s.audioName||"Musique"):s.fileType==="image"?"📷 Photo":s.fileType==="video"?"▶ Vidéo":"Statut");
+return `<div class="status-row" onclick="openStatusViewer('${s.id}')"><div class="status-ring ${seen?'seen':''}">${avatarHTML(s.name,s.photo)}</div><div class="status-row-info"><strong>${escapeHTML(s.name)}</strong><div class="status-row-preview">${escapeHTML(preview)}</div><small>${escapeHTML(s.time||"Récemment")}</small></div></div>`;
+}
+function openMyStatus(){
+const own=statuses.filter(s=>!s.ownerId);if(!own.length){openStatusComposer();return}openStatusViewer(String(own[0].id));
+}
+function openStatusViewer(id){
+const status=statuses.find(s=>String(s.id)===String(id));if(!status)return;
+closeStatusViewer();activeStatusId=status.id;if(!status.ownerId)status.views=(status.views||0);else status.seen=true;
+document.getElementById('viewerAvatar').innerHTML=avatarHTML(status.name,status.photo);
+document.getElementById('viewerName').textContent=status.name;document.getElementById('viewerTime').textContent=status.time||"Récemment";
+const content=document.getElementById('viewerContent');let html="";
+if(status.fileType==="image"&&status.mediaUrl)html+=`<img src="${status.mediaUrl}" alt="Photo du statut">`;
+else if(status.fileType==="video"&&status.mediaUrl)html+=`<video src="${status.mediaUrl}" controls playsinline></video>`;
+if(status.text)html+=`<div class="status-viewer-text">${escapeHTML(status.text)}</div>`;
+if(status.audioUrl)html+=`<div class="status-viewer-audio"><div class="music-icon">♫</div><strong>${escapeHTML(status.audioName||"Musique du statut")}</strong><audio controls preload="metadata" src="${status.audioUrl}"></audio></div>`;
+if(!html)html=`<div class="status-viewer-text">Statut CONNECT</div>`;
+content.innerHTML=html;
+const footer=document.getElementById('viewerFooter');
+if(!status.ownerId)footer.innerHTML=`◉ ${status.views||0} vue(s) · <button onclick="openStatusViews()">Voir les vues</button>`;else footer.textContent="Statut CONNECT";
+document.getElementById('statusViewer').style.display="flex";
+const progress=document.getElementById('statusProgressFill');progress.style.animation="none";void progress.offsetWidth;
+if(status.audioUrl){progress.style.animation="none"}else{progress.style.animation="statusProgress 8s linear forwards"}
+if(statusViewerTimer)clearTimeout(statusViewerTimer);if(!status.audioUrl)statusViewerTimer=setTimeout(closeStatusViewer,8000);
+renderStatuses();
+}
+function closeStatusViewer(){
+if(statusViewerTimer){clearTimeout(statusViewerTimer);statusViewerTimer=null}
+const content=document.getElementById('viewerContent');
+if(content){content.querySelectorAll('audio,video').forEach(media=>{media.pause();media.removeAttribute('src');media.load()});content.innerHTML=""}
+const viewer=document.getElementById('statusViewer');if(viewer)viewer.style.display="none";activeStatusId=null;
+}
+function openStatusViews(){
+const status=statuses.find(s=>s.id===activeStatusId);if(!status)return;
+alert("Ce statut a "+(status.views||0)+" vue(s) dans cette démonstration. Les vues réelles nécessiteront un serveur et de vrais comptes CONNECT.");
+}
+
+/* APPELS */
+function startDemoCall(){
+const name=contacts.length?contacts[0].name:"Contact de démonstration";calls.unshift({name,time:new Date().toLocaleString(),type:"Appel audio simulé"});renderCalls();
+openModal(`<h3>Appel audio</h3><div class="empty"><div style="font-size:45px;color:var(--primary)">☎</div><strong>${escapeHTML(name)}</strong><br><br>Appel de démonstration en cours...<br><small>Aucune communication réelle n'est établie.</small></div><button class="danger" onclick="closeModal()">Terminer</button>`);
+}
+function renderCalls(){
+const box=document.getElementById('callList');box.innerHTML=calls.length?calls.map(c=>`<div class="call-card"><div class="avatar">☎</div><div class="item-info"><strong>${escapeHTML(c.name)}</strong><div class="item-sub">${c.type}</div><div class="small-time">${c.time}</div></div><button onclick="startDemoCall()">☎</button></div>`).join(""):`<div class="empty">Aucun appel récent.</div>`;
+}
+
+/* PROFIL */
+function openExtra(type){
+document.getElementById('menu').classList.add('hidden');showPage('extraPage');const box=document.getElementById('extraContent');
+if(type==="profile")renderProfilePage();
+else if(type==="settings")box.innerHTML=`<h3>Paramètres</h3><div class="panel"><strong>Apparence CONNECT</strong><p class="item-sub">Le thème violet et noir est l'identité visuelle actuelle de CONNECT.</p><button class="secondary" onclick="showPage('discussions')">Retour à l'accueil</button></div>`;
+else if(type==="privacy")box.innerHTML=`<h3>Confidentialité</h3><div class="panel">Ne partage pas d'informations personnelles sensibles.<br><br>CONNECT est actuellement une démonstration locale : les données ne sont pas envoyées à un serveur.</div>`;
+else if(type==="about")box.innerHTML=`<h3>À propos de CONNECT</h3><div class="profile-banner"><h2>CONNECT<span style="color:var(--accent)">.</span></h2><p>Une nouvelle identité. Une nouvelle communauté.</p></div><div class="panel">CONNECT est un projet de réseau social et de messagerie en cours de création.</div>`;
+else if(type==="posts"){box.innerHTML=`<h3>Publications</h3><div class="panel"><textarea id="postText" placeholder="Écris une publication..."></textarea><button class="primary" onclick="addPost()">Publier</button></div><div id="postList"></div>`;renderPosts()}
+}
+function renderProfilePage(){
+const box=document.getElementById('extraContent');
+box.innerHTML=`<h3>Mon profil CONNECT</h3><div class="profile-card">${avatarHTML(profile.name,profile.photo)}<h2>${escapeHTML(profile.name)}</h2><div class="profile-username">@${escapeHTML(profile.username)}</div><p class="profile-description">${escapeHTML(profile.description||"Aucune description pour le moment.")}</p><div class="profile-id">Identifiant : ${escapeHTML(profile.connectId)}</div></div><div class="panel"><strong>Modifier mes informations</strong><div class="photo-preview" id="myProfilePhotoPreview">${avatarHTML(profile.name,profile.photo)}</div><label class="field-label">Photo de profil</label><input id="myProfilePhotoFile" type="file" accept="image/*" onchange="previewMyProfilePhoto(event)"><p class="item-sub">Choisis une image de 5 Mo maximum.</p><div class="actions"><button class="secondary" onclick="removeMyProfilePhoto()">Retirer la photo</button></div><label class="field-label">Nom affiché</label><input id="profileName" maxlength="40" value="${escapeHTML(profile.name)}" placeholder="Ton nom"><label class="field-label">Nom d'utilisateur</label><input id="profileUsername" maxlength="20" value="${escapeHTML(profile.username)}" placeholder="Exemple : jeremie"><p class="item-sub">Utilise uniquement des lettres, chiffres et tirets bas. Le @ sera ajouté automatiquement.</p><label class="field-label">Description</label><textarea id="profileDescription" maxlength="180" placeholder="Présente-toi en quelques mots...">${escapeHTML(profile.description)}</textarea><div class="actions"><button class="primary" onclick="saveProfile()">Enregistrer mon profil</button><button class="secondary" onclick="showPage('discussions')">Retour</button></div></div><div class="panel"><strong>Mon identifiant CONNECT</strong><p class="item-sub">Cet identifiant permet de distinguer ton profil dans cette démonstration.</p><div style="font-size:20px;font-weight:800;color:var(--accent);margin:12px 0">${escapeHTML(profile.connectId)}</div><button class="secondary" onclick="copyProfileId()">Copier mon identifiant</button></div>`;
+}
+function previewMyProfilePhoto(event){
+const file=event.target.files[0];if(!file)return;if(!file.type.startsWith("image/")){alert("Choisis une image.");event.target.value="";return}if(file.size>5*1024*1024){alert("La photo doit faire 5 Mo maximum.");event.target.value="";return}
+const reader=new FileReader();reader.onload=e=>{editingProfilePhoto=e.target.result;document.getElementById('myProfilePhotoPreview').innerHTML=avatarHTML(profile.name,editingProfilePhoto)};reader.readAsDataURL(file);
+}
+function removeMyProfilePhoto(){editingProfilePhoto="";document.getElementById('myProfilePhotoFile').value="";document.getElementById('myProfilePhotoPreview').innerHTML=avatarHTML(profile.name,"")}
+function saveProfile(){
+const name=document.getElementById('profileName').value.trim(),username=document.getElementById('profileUsername').value.trim().replace(/^@/,"").toLowerCase(),description=document.getElementById('profileDescription').value.trim();
+if(!name){alert("Entre ton nom affiché.");return}
+if(!/^[a-zA-Z0-9_]{3,20}$/.test(username)){alert("Le nom d'utilisateur doit contenir entre 3 et 20 caractères : lettres, chiffres ou tiret bas.");return}
+if(directoryUsers.some(u=>u.username.toLowerCase()===username)){alert("Ce nom d'utilisateur est déjà utilisé dans cette démonstration. Choisis-en un autre.");return}
+profile.name=name;profile.username=username;profile.description=description;if(editingProfilePhoto)profile.photo=editingProfilePhoto;editingProfilePhoto="";renderProfilePage();renderStatuses();alert("Ton profil CONNECT a été mis à jour !");
+}
+function copyProfileId(){
+const text=profile.connectId;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>alert("Identifiant copié !")).catch(()=>alert("Ton identifiant est : "+text));else alert("Ton identifiant est : "+text);
+}
+function addPost(){
+const text=document.getElementById('postText').value.trim();if(!text){alert("Écris une publication.");return}posts.unshift({text,time:"À l'instant",likes:0});document.getElementById('postText').value="";renderPosts();
+}
+function renderPosts(){
+const box=document.getElementById('postList');if(!box)return;
+box.innerHTML=posts.length?posts.map((p,i)=>`<div class="panel"><strong>${escapeHTML(profile.name)} <span class="profile-username">@${escapeHTML(profile.username)}</span></strong><p>${escapeHTML(p.text)}</p><button class="secondary" onclick="likePost(${i})">♡ ${p.likes} J'aime</button></div>`).join(""):`<div class="empty">Aucune publication pour le moment.</div>`;
+}
+function likePost(i){posts[i].likes++;renderPosts()}
+
+/* OPTIONS DU CONTACT ET DU GROUPE */
+function chatOptions(){if(!activeChat)return;if(activeChat.type==="contact")openContactOptions();else openGroupOptions(activeChat.id)}
+function openContactOptions(){
+const c=contacts.find(x=>x.id===activeChat?.id);if(!c)return;
+openModal(`<h3>Options du contact</h3><p class="item-sub">${escapeHTML(c.name)} · ${escapeHTML(c.phone)}</p><div class="actions"><button class="primary" onclick="editContact()">✎ Modifier le contact</button><button class="secondary" onclick="toggleBlockContact()">${c.blocked?"Débloquer le contact":"Bloquer le contact"}</button><button class="secondary" onclick="toggleHideContactStatus()">${c.hideStatus?"Afficher ses statuts":"Masquer ses statuts"}</button><button class="danger" onclick="reportContact()">⚑ Signaler ce contact</button><button class="danger" onclick="deleteContact()">Supprimer le contact</button><button class="secondary" onclick="closeModal()">Fermer</button></div>`);
+}
+
+/* MODALES ET INITIALISATION */
+function openModal(html){document.getElementById('modalContent').innerHTML=html;document.getElementById('modal').style.display="flex"}
+function closeModal(){
+cleanupStatusRecording();
+
+document.getElementById('modal').style.display="none";
+editingPhoto="";
+editingGroupPhoto="";
+
+if(statusPreviewUrl){
+URL.revokeObjectURL(statusPreviewUrl);
+statusPreviewUrl="";
+}
+
+if(demoStatusPreviewUrl){
+URL.revokeObjectURL(demoStatusPreviewUrl);
+demoStatusPreviewUrl="";
+}
+
+if(statusAudioPreviewUrl){
+URL.revokeObjectURL(statusAudioPreviewUrl);
+statusAudioPreviewUrl="";
+}
+
+if(demoStatusAudioPreviewUrl){
+URL.revokeObjectURL(demoStatusAudioPreviewUrl);
+demoStatusAudioPreviewUrl="";
+}
+}
+
+function renderAll(){renderContacts();renderGroups();renderStatuses();renderCalls();renderMusicCatalog()}
+document.addEventListener('click',e=>{
+const menu=document.getElementById('menu');if(!menu.contains(e.target)&&!e.target.closest('.header-actions button'))menu.classList.add('hidden');
+});
+document.addEventListener('keydown',e=>{
+if(e.key==="Escape"){closeModal();closeStatusViewer();closeAI();document.getElementById('menu').classList.add('hidden')}
+});
+renderAll();
+</script>
+</body>
+</html>
